@@ -6,6 +6,14 @@ Click anywhere on the globe and the app finds the location, checks the current w
 
 **🔗 Live demo:** [white-island-038e3cb1e.6.azurestaticapps.net](https://white-island-038e3cb1e.6.azurestaticapps.net/)
 
+## 📚 Documentation
+
+The full documentation is in the [`docs`](docs) folder (in Romanian):
+
+- [Thesis (PDF)](docs/Lucrare%20Licenta%20-%20Hagatis%20Dranca%20Rares-2.pdf)
+- [Thesis (Word)](docs/Lucrare%20Licenta%20-%20Hagatis%20Dranca%20Rares-2.docx)
+- [Project presentation (PowerPoint)](docs/Prezentare%20Proiect%20Licen%C8%9B%C4%83%20-%20Hagatis%20Dranca%20Rare%C8%99.pptx)
+
 ## ✨ Features
 
 - **Interactive 3D globe** with country borders (hold `Ctrl` to zoom)
