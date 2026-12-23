@@ -1,70 +1,80 @@
-# Getting Started with Create React App
+# 🏠 Monochrome: Modular Homes Web App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Bachelor's thesis project (2025). A website for **Monochrome**, a Romanian modular house company, with an interactive 3D globe and an AI assistant.
 
-## Available Scripts
+Click anywhere on the globe and the app finds the location, checks the current weather and asks the assistant to explain the advantages of building a modular house there.
 
-In the project directory, you can run:
+**🔗 Live demo:** [white-island-038e3cb1e.6.azurestaticapps.net](https://white-island-038e3cb1e.6.azurestaticapps.net/)
 
-### `npm start`
+## ✨ Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- **Interactive 3D globe** with country borders (hold `Ctrl` to zoom)
+- **Location and weather lookup** for the selected point
+- **AI assistant** that covers climate adaptation, insulation, build time, logistics, permits and maintenance
+- **Price estimates** from the floor area, at a base rate of 2,000 EUR/m²
+- **Product, about and contact pages**, with a contact form powered by EmailJS
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🏗️ Architecture
 
-### `npm test`
+```mermaid
+flowchart LR
+    U[Browser<br/>React + 3D globe] --> F[Azure Functions]
+    U --> E[EmailJS]
+    F --> G[OpenCage<br/>geocoding]
+    F --> W[OpenWeather]
+    F --> AI[Azure OpenAI<br/>or OpenAI]
+```
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## 🧰 Tech stack
 
-### `npm run build`
+| Area | Technologies |
+| --- | --- |
+| Front end | React 19, Vite, React Router, Bootstrap |
+| 3D | Three.js, react-globe.gl |
+| Back end | Azure Functions (Node.js) |
+| AI | Azure OpenAI, with OpenAI as fallback |
+| Hosting and CI/CD | Azure Static Web Apps, GitHub Actions |
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## 🔐 Security
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+- AI, weather and geocoding keys are read from server-side environment variables
+- Security headers: `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+## 🚀 Run locally
 
-### `npm run eject`
+Requirements: Node.js 20 and [Azure Functions Core Tools](https://learn.microsoft.com/azure/azure-functions/functions-run-local).
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+1. Create `api/local.settings.json` (never commit this file):
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+```json
+{
+  "IsEncrypted": false,
+  "Values": {
+    "FUNCTIONS_WORKER_RUNTIME": "node",
+    "OPENCAGE_API_KEY": "",
+    "OPENWEATHER_API_KEY": "",
+    "AZURE_OPENAI_ENDPOINT": "",
+    "AZURE_OPENAI_API_KEY": "",
+    "AZURE_OPENAI_DEPLOYMENT": ""
+  }
+}
+```
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+2. Start the API:
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+```bash
+cd api
+npm install
+func start
+```
 
-## Learn More
+3. In a second terminal, from the project root, start the front end:
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+```bash
+npm install
+npm run dev
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## 👤 Author
 
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+**Rares Hagatis-Dranca** · [GitHub](https://github.com/GGmenser) · [LinkedIn](https://www.linkedin.com/in/rares-hagatis-dranca-08aa06195/)
