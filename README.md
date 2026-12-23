@@ -10,9 +10,9 @@ Click anywhere on the globe and the app finds the location, checks the current w
 
 The full documentation is in the [`docs`](docs) folder (in Romanian):
 
-- [Thesis (PDF)](docs/Lucrare%20Licenta%20-%20Hagatis%20Dranca%20Rares-2.pdf)
+- [Thesis (PDF)](https://github.com/GGmenser/bachelors-project-2025/blob/main/docs/Lucrare%20Licenta%20-%20Hagatis%20Dranca%20Rares-2.pdf)
 - [Thesis (Word)](https://github.com/GGmenser/bachelors-project-2025/blob/main/docs/Lucrare%20Licenta%20-%20Hagatis%20Dranca%20Rares-2.docx)
-- [Project presentation (PowerPoint)](docs/Prezentare%20Proiect%20Licen%C8%9B%C4%83%20-%20Hagatis%20Dranca%20Rare%C8%99.pptx)
+- [Project presentation (PowerPoint)](https://github.com/GGmenser/bachelors-project-2025/blob/main/docs/Prezentare%20Proiect%20Lice%C8%9B%C4%83%20-%20Hagatis%20Dranca%20Rare%C8%99.pptx)
 
 ## ✨ Features
 
